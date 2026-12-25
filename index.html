@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор круглого очага</title>
+</head>
+<body>
+  <main>
+    <header class="page-header"><div><p class="eyebrow">РАСЧЁТ КЛАДКИ</p><h1>Круглый очаг</h1><p>Кирпич, нарезка и геометрия кольца</p></div><span class="local">Локальный расчёт · мм</span></header>
+    <div class="layout">
+      <aside class="panel parameters">
+        <h2>Параметры</h2>
+        <form id="parameters">
+          <fieldset><legend>Кирпич</legend>
+            <label class="brick-preset">Типоразмер, мм
+              <select name="brick" id="brick">
+                <optgroup label="Прямой шамотный кирпич">
+                  <option value="230,65,65">ША-1 / ШБ-1 · 230 × 65 × 65</option>
+                  <option value="230,85,65">ША-2 / ШБ-2 · 230 × 85 × 65</option>
+                  <option value="230,114,100">ША-3 / ШБ-3 · 230 × 114 × 100</option>
+                  <option value="230,114,75">ША-4 / ШБ-4 · 230 × 114 × 75</option>
+                  <option value="230,114,65" selected>ША-5 / ШБ-5 · 230 × 114 × 65</option>
+                  <option value="230,114,40">ША-6 / ШБ-6 · 230 × 114 × 40</option>
+                  <option value="230,130,65">ША-6а / ШБ-6а · 230 × 130 × 65</option>
+                  <option value="250,124,75">ША-7 / ШБ-7 · 250 × 124 × 75</option>
+                  <option value="250,124,65">ША-8 / ШБ-8 · 250 × 124 × 65</option>
+                  <option value="300,150,65">ША-9 / ШБ-9 · 300 × 150 × 65</option>
+                  <option value="345,150,75">ША-10 / ШБ-10 · 345 × 150 × 75</option>
+                </optgroup>
+                <optgroup label="Полуторный и трёхчетвертной">
+                  <option value="230,172,75">№ 11 · 230 × 172 × 75</option>
+                  <option value="230,172,65">№ 12 · 230 × 172 × 65</option>
+                  <option value="250,187,75">№ 13 · 250 × 187 × 75</option>
+                  <option value="250,187,65">№ 14 · 250 × 187 × 65</option>
+                  <option value="300,225,65">№ 15 · 300 × 225 × 65</option>
+                  <option value="172,114,75">№ 16 · 172 × 114 × 75</option>
+                  <option value="172,114,65">№ 17 · 172 × 114 × 65</option>
+                  <option value="187,124,75">№ 18 · 187 × 124 × 75</option>
+                  <option value="187,124,65">№ 19 · 187 × 124 × 65</option>
+                </optgroup>
+                <option value="">Свои размеры</option>
+              </select>
+            </label>
+            <div class="dimensions">
+              <label>Длина, мм<input name="length" type="number" min="0" step="any" value="230" required></label>
+              <label>Ширина, мм<input name="width" type="number" min="0" step="any" value="114" required></label>
+              <label>Высота, мм<input name="height" type="number" min="0" step="any" value="65" required></label>
+            </div>
+            <label class="brick-price">Стоимость кирпича, ₽<input name="price" type="number" min="0" step="0.01" value="100" required></label>
+          </fieldset>
+          <fieldset><legend>Размеры очага</legend>
+            <div class="pair"><label>Внешний диаметр, мм<input name="diameter" type="number" min="0" step="any" value="800" required></label>
+            <label>Количество рядов<input name="rows" type="number" min="1" step="1" value="4" required></label></div>
+            <label>Измерение диаметра<select name="measure"><option value="faces">По наружным плоскостям</option><option value="vertices">По крайним вершинам</option></select></label>
+          </fieldset>
+          <fieldset><legend>Вариант нарезки</legend>
+            <div class="variants">
+              <label class="variant"><input type="radio" name="variant" value="1" checked><svg viewBox="0 0 100 48" aria-hidden="true"><rect x="5" y="5" width="90" height="38"/><path d="M5 5H58L40 43H23Z M60 5H78L95 43H42Z"/></svg><strong>1</strong><small>Две детали</small></label>
+              <label class="variant"><input type="radio" name="variant" value="2"><svg viewBox="0 0 100 48" aria-hidden="true"><rect x="5" y="5" width="90" height="38"/><path d="M5 5H95L77 43H23Z"/></svg><strong>2</strong><small>Два реза</small></label>
+              <label class="variant"><input type="radio" name="variant" value="3"><svg viewBox="0 0 100 48" aria-hidden="true"><rect x="5" y="5" width="90" height="38"/><path d="M5 5H91L70 43H5Z"/></svg><strong>3</strong><small>Один рез</small></label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Настройки реза и кладки</legend>
+            <div class="pair"><label>Шов, мм<input name="joint" type="number" min="0" step="any" value="0" required></label><label>Пропил, мм<input name="kerf" type="number" min="0" step="any" value="3" required></label></div>
+            <label>Запас на брак, %<input name="reserve" type="number" min="0" step="any" value="0" required></label>
+            <label>Отображение угла<select name="angle"><option value="deviation">Отклонение от прямого реза</option><option value="long">Угол к длинной грани</option><option value="side">Угол к короткой грани</option></select></label>
+          </fieldset>
+        </form>
+      </aside>
+      <section class="results" aria-label="Результаты расчёта">
+        <div id="error" role="alert" hidden></div>
+        <div id="output">
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+          <div class="panel drawing">
+            <div class="tabbar" role="tablist" aria-label="Визуализация">
+              <button id="scheme-tab" role="tab" aria-selected="false" aria-controls="scheme-pane" tabindex="-1">Схема нарезки</button>
+              <button id="model-tab" role="tab" aria-selected="true" aria-controls="model-pane">3D-визуализация</button>
+            </div>
+            <div id="scheme-pane" role="tabpanel" aria-labelledby="scheme-tab" hidden>
+              <div class="drawing-header"><div><h2>Раскрой кирпича</h2><p id="scheme-subtitle"></p></div><div class="actions"><button id="png" class="secondary">PNG ↓</button><button id="pdf" class="secondary">PDF ↓</button><button id="print" class="secondary">Печать</button></div></div>
+              <canvas id="scheme" aria-label="Схема нарезки кирпича"></canvas>
+              <div class="legend"><span><i class="good"></i> Полезная деталь</span><span><i class="offcut"></i> Отходы</span><span><i class="saw"></i> Пропил</span></div>
+            </div>
+            <div id="model-pane" role="tabpanel" aria-labelledby="model-tab">
+              <div class="drawing-header"><div><h2>Модель кладки</h2><p>Перетаскивание — вращение · колесо — масштаб</p></div><button id="reset-camera" class="secondary">Сброс камеры</button></div>
+              <div id="model" tabindex="0" aria-label="Интерактивная 3D-модель очага"></div>
+              <p id="model-info" class="legend"></p>
+            </div>
+          </div>
+          <div class="panel details"><h2>Размеры и расход</h2><dl id="details"></dl></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
+
+
+
+
+

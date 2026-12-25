@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+build/
+.vite/
+.cache/
+coverage/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+
+# IDE and OS files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
