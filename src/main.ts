@@ -124,7 +124,7 @@ function update() {
       ['Количество блоков', number(g.total, 0), 'На все ряды'],
       ['Блоков в ряду', number(g.n, 0), 'Перевязка ' + degrees(180 / g.n)],
       ['Диаметр', mm(g.diameter), measureText(p)],
-      ['Высота', mm(hearthHeight), 'С учётом швов между рядами'],
+      ['Высота', mm(hearthHeight), 'С учётом швов'],
       ['Отклонение диаметра', (deviation > 0 ? '+' : '') + mm(deviation), 'От заданного размера'],
       ['Угол косого реза', angleText(p, g), 'Центральный угол ' + degrees(360 / g.n)],
     ];

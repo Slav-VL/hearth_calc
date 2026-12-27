@@ -13,6 +13,7 @@ export class Model {
   private person: THREE.Mesh;
   private ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0x777d73 }));
   private bounds = new THREE.Box3();
+  private hearthHeight = 0;
 
   constructor(private host: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -82,6 +83,7 @@ export class Model {
     this.mesh.instanceMatrix.needsUpdate = true;
     this.frame.add(this.mesh);
     const height = (p.rows * p.height + (p.rows - 1) * p.joint) * scale;
+    this.hearthHeight = height;
     this.person.scale.setScalar(1000 * scale);
     this.person.position.set(-.5 - 550 * scale, 0, 0);
     this.bounds.set(new THREE.Vector3(-.5, 0, -.5), new THREE.Vector3(.5, height, .5));
@@ -98,11 +100,11 @@ export class Model {
   reset() {
     const sphere = this.bounds.getBoundingSphere(new THREE.Sphere());
     const size = sphere.radius * 2;
-    this.controls.target.copy(sphere.center);
+    this.controls.target.set(0, this.hearthHeight / 2, 0);
     const halfFov = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const fitFov = Math.min(halfFov, Math.atan(Math.tan(halfFov) * this.host.clientWidth / Math.max(1, this.host.clientHeight)));
-    const distance = sphere.radius / Math.sin(Math.max(.01, fitFov)) * 1.1;
-    this.camera.position.copy(new THREE.Vector3(1.25, .95, 1.45).normalize().multiplyScalar(distance).add(sphere.center));
+    const distance = (sphere.radius / Math.sin(Math.max(.01, fitFov)) * 1.1 + Math.abs(sphere.center.x)) * .4;
+    this.camera.position.copy(new THREE.Vector3(1.25, .95, 1.45).normalize().multiplyScalar(distance).add(this.controls.target));
     this.camera.far = Math.max(100, size * 20);
     this.camera.updateProjectionMatrix();
     this.controls.maxDistance = size * 15;

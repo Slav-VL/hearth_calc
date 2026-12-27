@@ -23,10 +23,10 @@ form label + label { margin-top: 6px; }
 .dimensions, .variants { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 6px; }
 .dimensions label, .pair label, .variants label { margin: 0; }
-.variant { position: relative; border: 1px solid #d5d8d1; border-radius: 7px; padding: 4px; cursor: pointer; display: grid; gap: 2px; place-items: center; text-align: center; }
+.variant { position: relative; border: 1px solid #d5d8d1; border-radius: 7px; padding: 3px 4px; cursor: pointer; display: grid; grid-template-columns: auto auto; gap: 1px 3px; justify-content: center; align-items: center; text-align: center; }
 .variant input { position: absolute; top: 4px; left: 3px; margin: 0; width: 13px; height: 13px; accent-color: var(--accent); }
 .variant:has(input:checked) { border-color: var(--accent); background: #eaf0eb; box-shadow: inset 0 0 0 1px var(--accent); }
-.variant svg { width: 100%; max-width: 90px; margin-top: 12px; }
+.variant svg { width: 100%; max-width: 90px; height: 30px; grid-column: 1 / -1; margin-top: 3px; }
 .variant svg rect { fill: #e8dfd3; stroke: #b8afa4; }
 .variant svg path { fill: #8ca594; stroke: #415e4f; stroke-width: 1.5; }
 .variant strong { font-size: 14px; }
@@ -37,10 +37,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, #model:focus-vi
 #output { display: grid; gap: 16px; }
 #output[hidden], [hidden] { display: none !important; }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.metric { border: 1px solid var(--line); background: white; padding: 15px 16px; min-width: 0; border-radius: 9px; }
+.metric { border: 1px solid var(--line); background: white; padding: 5px 16px; min-width: 0; border-radius: 9px; }
 .metric.emphasis { background: #e4ede6; border-color: #b4c6b8; }
 .metric span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
-.metric strong { font-size: clamp(20px, 2.6vw, 31px); font-weight: 650; display: block; margin: 7px 0 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.metric strong { font-size: clamp(18px, 2.2vw, 26px); font-weight: 650; display: block; margin: 2px 0 1px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .metric small { color: var(--muted); font-size: 11px; line-height: 1.2; }
 .tabbar { display: flex; border-bottom: 1px solid var(--line); padding: 0 20px; gap: 20px; }
 .tabbar button { padding: 17px 2px; color: var(--muted); background: transparent; border-bottom: 2px solid transparent; font-size: 14px; font-weight: 600; }
@@ -76,7 +76,7 @@ dt { color: var(--muted); }dd { font-weight: 600; text-align: right; padding-lef
   #model canvas { position: absolute; inset: 0; }
 }
 @media (max-width: 850px) { main { padding: 4px 0 22px; }.layout { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }.metrics .metric { padding: 12px; } .tabbar { gap: 12px; padding: 0 12px; }.tabbar button { font-size: 12px; } }
+@media (max-width: 520px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }.metrics .metric { padding: 4px 12px; } .tabbar { gap: 12px; padding: 0 12px; }.tabbar button { font-size: 12px; } }
 @media print { body { background: white; } main { padding: 0; } .parameters, .metrics, .tabbar, .drawing-header, .details, .legend, #model-pane { display: none !important; } .layout, #output { display: block; } .panel { border: 0; } #scheme-pane { display: block !important; } #scheme { border: 0; width: 100%; margin: 0; } }
 .brick-preset { margin-bottom: 6px; }
 .brick-price { margin-top: 6px; }
