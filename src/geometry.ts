@@ -12,6 +12,39 @@ export type Geometry = {
   bricks: number; extra: number; spare: number;
 };
 
+// Partition the unused brick along the two boundaries of each saw kerf.
+export function offcuts(p: Inputs, g: Geometry): Point[][] {
+  const lines: [number, number][] = [[0, 0], [p.length, p.length]];
+  for (const cut of g.cuts) {
+    const [a, b] = cut.a[1] === 0 ? [cut.a, cut.b] : [cut.b, cut.a];
+    lines.push([a[0], b[0]], [a[0] + cut.offset, b[0] + cut.offset]);
+  }
+  const at = (l: [number, number], y: number) => l[0] + (l[1] - l[0]) * y / p.width;
+  const sorted = lines.filter(l => at(l, p.width / 2) >= 0 && at(l, p.width / 2) <= p.length)
+    .sort((a, b) => at(a, p.width / 2) - at(b, p.width / 2));
+  const inside = (x: number, y: number, poly: Point[]) => {
+    let hit = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const a = poly[i], b = poly[j];
+      if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
+    }
+    return hit;
+  };
+  const result: Point[][] = [];
+  for (let i = 1; i < sorted.length; i++) {
+    const a = sorted[i - 1], b = sorted[i], y = p.width / 2;
+    const x = (at(a, y) + at(b, y)) / 2;
+    if (at(b, y) - at(a, y) < 1e-8 || g.pieces.some(piece => inside(x, y, piece))) continue;
+    if (g.cuts.some(cut => {
+      const [a, b] = cut.a[1] === 0 ? [cut.a, cut.b] : [cut.b, cut.a];
+      const edge = (a[0] + b[0]) / 2;
+      return x > Math.min(edge, edge + cut.offset) && x < Math.max(edge, edge + cut.offset);
+    })) continue;
+    result.push([[a[0], 0], [b[0], 0], [b[1], p.width], [a[1], p.width]]);
+  }
+  return result;
+}
+
 export function calculate(p: Inputs): Geometry {
   const values = [p.length, p.width, p.height, p.rows, p.diameter];
   if (values.some(v => !Number.isFinite(v) || v <= 0) || !Number.isSafeInteger(p.rows))
