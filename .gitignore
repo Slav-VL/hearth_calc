@@ -26,3 +26,6 @@ coverage/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Published local Windows executable
+/release/
