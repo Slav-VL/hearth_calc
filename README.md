@@ -32,3 +32,15 @@ npm run preview
 Типоразмеры прямых шамотных кирпичей по ГОСТ 8691-2018: [каталог Боровичского комбината огнеупоров](https://aobko.ru/refractories/formovannye_ogneupory/izdeliya-shamotnye-obwego-naznacheniya/).
 
 Силуэт человека сгенерирован в ImageGen, высота фигуры в сцене составляет 175 см.
+
+## Windows (Tauri)
+
+Для разработки нужны Rust (stable, MSVC), Visual Studio с компонентами C++ и Microsoft Edge WebView2 Runtime.
+
+```sh
+npm install
+npm run tauri -- dev
+npm run tauri -- build
+```
+
+Первая сборка загружает зависимости Rust и может занять несколько минут. Исполняемый файл находится в `src-tauri/target/release/hearth-calc.exe`, установщики — в `src-tauri/target/release/bundle/`. Приложение использует встроенные файлы интерфейса и работает локально.
