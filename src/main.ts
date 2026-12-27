@@ -16,6 +16,7 @@ const variantText = ['','Три реза, две детали','Два симм�
 let current: { p: Inputs; g: Geometry } | undefined;
 let model: Model | undefined;
 let activeTab = 'model';
+const tabs = ['model', 'scheme', 'details'];
 
 function read(): Inputs {
   const d = new FormData(form);
@@ -98,10 +99,11 @@ function updateModel() {
     model ??= new Model(get('model'));
     model.update(current.p, current.g);
     get('model').hidden = false;
-    get('model-info').textContent = 'Рядов: ' + current.p.rows + ' · Блоков в ряду: ' + current.g.n + ' · Перевязка на половину блока. Клавиши со стрелками перемещают вид, + и − изменяют масштаб.';
+    get('model-info').hidden = true;
   } catch (e) {
     get('model').hidden = true;
     get('model-info').textContent = e instanceof Error ? e.message : 'Не удалось создать 3D-модель.';
+    get('model-info').hidden = false;
   }
 }
 
@@ -115,12 +117,14 @@ function update() {
     current = { p, g };
     get('error').hidden = true; get('output').hidden = false;
     const deviation = g.diameter - p.diameter;
+    const hearthHeight = p.rows * p.height + (p.rows - 1) * p.joint;
     const metrics = [
-      ['Кирпичей к покупке', number(g.bricks + g.extra, 0), 'Включая запас ' + g.extra + ' шт.'],
-      ['Итоговая стоимость', number(cost, 2) + ' ₽', 'По ' + number(price, 2) + ' ₽ за кирпич'],
-      ['Готовых блоков', number(g.total, 0), 'На все ряды'],
+      ['Стоимость', number(cost, 2) + ' ₽', 'По ' + number(price, 2) + ' ₽ за кирпич'],
+      ['Количество кирпичей', number(g.bricks + g.extra, 0), 'Включая запас ' + g.extra + ' шт.'],
+      ['Количество блоков', number(g.total, 0), 'На все ряды'],
       ['Блоков в ряду', number(g.n, 0), 'Перевязка ' + degrees(180 / g.n)],
-      ['Фактический диаметр', mm(g.diameter), measureText(p)],
+      ['Диаметр', mm(g.diameter), measureText(p)],
+      ['Высота', mm(hearthHeight), 'С учётом швов между рядами'],
       ['Отклонение диаметра', (deviation > 0 ? '+' : '') + mm(deviation), 'От заданного размера'],
       ['Угол косого реза', angleText(p, g), 'Центральный угол ' + degrees(360 / g.n)],
     ];
@@ -133,7 +137,7 @@ function update() {
       ['Запас на брак', number(g.extra, 0) + ' шт.'], ['Лишние готовые детали', number(g.spare, 0) + ' шт.'],
       ['Отходы нарезки (включая пропил)', number(g.waste, 2) + '%'],
       ['Доля пропила', number(kerfPercent, 2) + '%'],
-      ['Высота кладки', mm(p.rows * p.height + (p.rows - 1) * p.joint)],
+      ['Высота кладки', mm(hearthHeight)],
     ];
     get('details').innerHTML = info.map(([label, value]) => '<dt>' + label + '</dt><dd>' + value + '</dd>').join('');
     get('scheme-subtitle').textContent = variantText[p.variant] + ' · ' + g.pieces.length + ' дет. из кирпича';
@@ -146,7 +150,7 @@ function update() {
 
 function selectTab(tab: string, focus = false) {
   activeTab = tab;
-  for (const name of ['scheme', 'model']) {
+  for (const name of tabs) {
     const button = get<HTMLButtonElement>(name + '-tab');
     button.setAttribute('aria-selected', String(name === tab));
     button.tabIndex = name === tab ? 0 : -1;
@@ -156,13 +160,15 @@ function selectTab(tab: string, focus = false) {
   updateModel();
 }
 
-for (const tab of ['scheme', 'model']) {
+for (const tab of tabs) {
   const button = get(tab + '-tab');
   button.addEventListener('click', () => selectTab(tab));
   button.addEventListener('keydown', e => {
     if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
       e.preventDefault();
-      selectTab(e.key === 'Home' ? 'scheme' : e.key === 'End' ? 'model' : tab === 'scheme' ? 'model' : 'scheme', true);
+      const index = tabs.indexOf(tab);
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (index + (e.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
+      selectTab(tabs[next], true);
     }
   });
 }

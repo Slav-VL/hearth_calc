@@ -30,3 +30,5 @@ npm run preview
 - PNG и PDF содержат размеры, линии реза, параметры исходного кирпича и кладки.
 
 Типоразмеры прямых шамотных кирпичей по ГОСТ 8691-2018: [каталог Боровичского комбината огнеупоров](https://aobko.ru/refractories/formovannye_ogneupory/izdeliya-shamotnye-obwego-naznacheniya/).
+
+Силуэт человека сгенерирован в ImageGen, высота фигуры в сцене составляет 175 см.
